@@ -21,7 +21,7 @@ MAX_SPAN = 4  # "f f m peg" -> "FFmpeg"
 GAP_COST = 0.8
 SPAN_COST = 0.1
 MIN_SPAN_SIMILARITY = 0.6
-MAX_CELLS = 400_000
+MAX_CELLS = 60_000  # a 245-word gap with no shared phrase is not the same script
 
 _ONES = (
     "zero one two three four five six seven eight nine ten eleven twelve thirteen "
