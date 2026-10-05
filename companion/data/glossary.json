@@ -1,0 +1,38 @@
+{
+  "terms": [
+    { "term": "Premiere Pro", "aliases": ["premier pro", "premiere pro", "premier prod"] },
+    { "term": "After Effects", "aliases": ["after affects"] },
+    { "term": "DaVinci Resolve", "aliases": ["da vinci resolve", "divinci resolve"] },
+    { "term": "CapCut", "aliases": ["cap cut", "cat cut"] },
+    { "term": "FFmpeg", "aliases": ["f f m peg", "ff mpeg", "f f mpeg", "ffm peg"] },
+    { "term": "ProRes", "aliases": ["pro res", "pro rez"] },
+    { "term": "WhisperX", "aliases": ["whisper x", "whisper ex", "whisper ecks"] },
+    { "term": "YouTube", "aliases": ["you tube"] },
+    { "term": "TikTok", "aliases": ["tik tok", "tick tok"] },
+    {
+      "term": "TikTok",
+      "aliases": ["tick tock"],
+      "context": ["video", "videos", "post", "reels", "views", "followers", "youtube", "instagram"]
+    },
+    { "term": "Instagram", "aliases": ["insta gram"] },
+    { "term": "TypeScript", "aliases": ["type script"] },
+    { "term": "JavaScript", "aliases": ["java script"] },
+    { "term": "Node.js", "aliases": ["node js", "node jay s", "node j s"] },
+    { "term": "GitHub", "aliases": ["git hub", "get hub"] },
+    { "term": "FastAPI", "aliases": ["fast api", "fast a p i"] },
+    { "term": "PostgreSQL", "aliases": ["postgres q l", "post gres sql"] },
+    { "term": "Kubernetes", "aliases": ["cooper netties", "kuber netes"] },
+    { "term": "API", "aliases": ["a p i"] },
+    { "term": "SCADA", "aliases": ["s c a d a", "skada"] },
+    {
+      "term": "SCADA",
+      "aliases": ["skater", "scata"],
+      "context": ["plc", "hmi", "modbus", "industrial", "sensor", "plant", "automation", "controller"]
+    },
+    {
+      "term": "Python",
+      "aliases": ["python"],
+      "context": ["code", "script", "programming", "library", "install", "function", "backend"]
+    }
+  ]
+}

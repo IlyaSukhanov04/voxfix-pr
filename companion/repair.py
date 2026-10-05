@@ -12,6 +12,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from .align import Group, align, normalize, similarity
+from .glossary import Glossary
 from .models import Fix, Word
 from .slots import Slot, ends_sentence, split_edges
 
@@ -30,12 +31,19 @@ class RepairResult:
     skipped: list[str] = field(default_factory=list)
 
 
-def repair(words: Sequence[Word], *, script: str | None = None) -> RepairResult:
+def repair(
+    words: Sequence[Word],
+    *,
+    script: str | None = None,
+    glossary: Glossary | None = None,
+) -> RepairResult:
     """Return corrected words plus a record of every visible change."""
     slots = [Slot.of(w) for w in words]
     skipped: list[str] = []
     if script and script.strip():
         slots, skipped = apply_script(slots, script)
+    if glossary is not None:
+        slots = glossary.apply(slots)
     return _collect(slots, skipped)
 
 
