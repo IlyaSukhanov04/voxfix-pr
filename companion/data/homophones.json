@@ -1,0 +1,33 @@
+{
+  "rules": [
+    { "from": "their", "to": "they're", "next": ["going", "gonna", "not", "all", "trying", "doing", "making", "using", "getting", "coming", "just", "really", "so", "always", "never", "already", "still", "the", "a", "an"] },
+    { "from": "their", "to": "they're", "next": ["easy", "hard", "free", "great", "good", "cheap", "fast", "slow"], "next2": ["to", "and", "but", "for", "because", "so", "if", "when", "enough"] },
+    { "from": "there", "to": "they're", "next": ["going", "gonna", "trying", "doing", "making", "using", "getting"], "prev": ["^", "and", "but", "because", "if", "when", "while", "since", "think", "know"] },
+    { "from": "their", "to": "there", "next": ["is", "are", "was", "were", "isnt", "arent", "wasnt", "has", "will", "should", "might"] },
+    { "from": "they're", "to": "their", "next": ["own"] },
+    { "from": "your", "to": "you're", "next": ["going", "gonna", "not", "welcome", "trying", "doing", "using", "making", "getting", "looking", "watching", "probably", "just", "always", "never", "already", "the", "a", "an", "in", "on", "ready", "done"] },
+    { "from": "you're", "to": "your", "next": ["own", "video", "videos", "timeline", "footage", "audio", "project", "channel", "audience", "phone", "camera", "computer", "script", "code"] },
+    { "from": "its", "to": "it's", "next": ["a", "an", "the", "not", "going", "gonna", "been", "just", "really", "very", "so", "too", "like", "all", "time", "still", "always", "never", "that", "free", "because", "actually", "called", "basically", "literally"] },
+    { "from": "it's", "to": "its", "next": ["own"] },
+    { "from": "whose", "to": "who's", "next": ["going", "gonna", "the", "a", "been", "not", "ready", "watching", "making", "using"] },
+    { "from": "then", "to": "than", "prev": ["more", "less", "better", "worse", "faster", "slower", "bigger", "smaller", "cheaper", "easier", "harder", "longer", "shorter", "higher", "lower", "rather", "other", "older", "newer", "stronger", "fewer"] },
+    { "from": "to", "to": "too", "prev": ["way", "far"], "next": ["much", "many", "long", "short", "slow", "fast", "loud", "quiet", "late", "early", "hard", "easy", "big", "small", "expensive", "cheap", "often"] },
+    { "from": "to", "to": "too", "prev": ["is", "are", "was", "its", "thats", "just", "youre", "not"], "next": ["much", "many", "loud", "late", "early", "hard", "easy", "big", "small", "expensive", "cheap"] },
+    { "from": "loose", "to": "lose", "prev": ["to", "will", "youll", "dont", "cant", "would", "gonna", "i", "you", "we", "they"] },
+    { "from": "affect", "to": "effect", "prev": ["the", "an", "special", "same", "cool", "nice"] },
+    { "from": "affects", "to": "effects", "prev": ["special", "these", "side", "cool", "nice"] },
+    { "from": "effect", "to": "affect", "prev": ["will", "doesnt", "wont", "might", "could", "can", "directly"], "next": ["the", "your", "my", "our", "how", "it", "you", "every", "performance", "quality"] },
+    { "from": "of", "to": "have", "prev": ["could", "should", "would", "must", "might", "couldnt", "shouldnt", "wouldnt"], "not_next": ["course"] },
+    { "from": "own", "to": "alone", "prev": ["home", "left", "leave", "leaving", "feel", "feeling", "stay", "youre"], "not_next": ["it", "a", "the", "this", "that", "your", "my", "up", "goal", "goals"] },
+    { "from": "peak", "to": "peek", "prev": ["sneak", "quick"] },
+    { "from": "hole", "to": "whole", "prev": ["the", "a", "this", "my", "your"], "next": ["thing", "time", "video", "point", "process", "day", "project", "timeline", "world", "team", "story", "lot", "week"] },
+    { "from": "here", "to": "hear", "prev": ["you", "can", "to", "didnt", "cant", "ill"], "next": ["me", "him", "her", "them", "it"] },
+    { "from": "weather", "to": "whether", "next": ["you", "or", "its", "we", "they", "youre", "i"], "not_prev": ["the", "this", "bad", "good", "nice"] },
+    { "from": "new", "to": "knew", "prev": ["i", "we", "they", "you", "he", "she", "never", "already"], "next": ["that", "it", "how", "what", "about", "exactly", "this", "i", "he", "she"] },
+    { "from": "bare", "to": "bear", "next": ["with"] },
+    { "from": "bye", "to": "buy", "prev": ["to", "can", "just", "gonna", "should"], "next": ["a", "the", "it", "this", "one", "your"] },
+    { "from": "right", "to": "write", "prev": ["to", "you", "can", "i", "we", "lets", "gonna"], "next": ["code", "scripts", "tests", "captions", "copy", "emails"] },
+    { "from": "alot", "to": "a lot" },
+    { "from": "brake", "to": "break", "next": ["down", "it", "this", "the"], "prev": ["to", "lets", "ill", "can", "will"] }
+  ]
+}
