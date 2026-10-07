@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from .align import Group, align, normalize, similarity
 from .glossary import Glossary
 from .homophones import apply_homophones
+from .llm import LLMClient, apply_llm
 from .models import Fix, Word
 from .slots import Slot, ends_sentence, split_edges
 
@@ -38,6 +39,7 @@ def repair(
     script: str | None = None,
     glossary: Glossary | None = None,
     homophones: bool = False,
+    llm: LLMClient | None = None,
 ) -> RepairResult:
     """Return corrected words plus a record of every visible change."""
     slots = [Slot.of(w) for w in words]
@@ -48,6 +50,8 @@ def repair(
         slots = glossary.apply(slots)
     if homophones:
         apply_homophones(slots)
+    if llm is not None:
+        apply_llm(slots, llm)
     return _collect(slots, skipped)
 
 
