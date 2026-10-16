@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .models import Word
+from .render import CaptionStyle, Frame, render_overlay
 from .slots import ends_sentence
 from .srt import Cue, write_srt
 
@@ -84,3 +85,18 @@ def export_srt(words: Sequence[Word], path: Path, options: CueOptions | None = N
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(write_srt(cues).encode("utf-8"))
     return cues
+
+
+def export_mov(
+    words: Sequence[Word],
+    path: Path,
+    options: CueOptions | None = None,
+    style: CaptionStyle | None = None,
+    frame: Frame | None = None,
+) -> float:
+    """Render a transparent overlay and return the sequence time it must start at."""
+    cues = build_cues(words, options)
+    if not cues:
+        raise ValueError("there are no words to caption")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return render_overlay(cues, path, style or CaptionStyle(), frame or Frame())

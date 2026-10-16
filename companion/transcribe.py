@@ -76,17 +76,12 @@ def _collect(segments: Iterable[Any], get: Callable[[Any, str], Any], offset: fl
             while run < len(raw) and get(raw[run], "start") is None:
                 run += 1
             before = words[-1].end if i and words else _at(offset, float(get(segment, "start")))
-            after = _at(
-                offset, float(get(raw[run] if run < len(raw) else segment, _edge(run, raw)))
-            )
+            limit = get(raw[run], "start") if run < len(raw) else get(segment, "end")
+            after = _at(offset, float(limit))
             texts = [str(get(w, "word")).strip() for w in raw[i:run]]
             words.extend(split_span([t for t in texts if t], before, max(before, after)))
             i = run
     return words
-
-
-def _edge(run: int, raw: list[Any]) -> str:
-    return "start" if run < len(raw) else "end"
 
 
 def _at(offset: float, seconds: float) -> float:
