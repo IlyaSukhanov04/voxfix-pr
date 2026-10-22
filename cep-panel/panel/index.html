@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoxFix</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="panel" id="panel">
+      <header class="bar">
+        <h1>VoxFix</h1>
+        <button type="button" class="link" id="link" title="Check the companion again">
+          <span class="dot"></span><span id="link-text">Connecting</span>
+        </button>
+      </header>
+
+      <section aria-labelledby="h-source">
+        <h2 id="h-source">Transcribe</h2>
+        <div class="sequence">
+          <div>
+            <strong id="seq-name">No sequence</strong>
+            <span id="seq-meta">Open a sequence, then refresh.</span>
+          </div>
+          <button type="button" id="refresh">Refresh</button>
+        </div>
+        <div class="grid">
+          <label>Engine
+            <select id="backend">
+              <option value="faster-whisper">faster-whisper</option>
+              <option value="whisperx">WhisperX</option>
+              <option value="srt">Import SRT</option>
+              <option value="mock">Demo transcript</option>
+            </select>
+          </label>
+          <label data-speech>Model
+            <select id="model">
+              <option>base</option>
+              <option selected>small</option>
+              <option>medium</option>
+              <option>large-v3</option>
+            </select>
+          </label>
+          <label data-speech>Language
+            <input id="language" placeholder="Auto" maxlength="5" spellcheck="false" />
+          </label>
+        </div>
+        <button type="button" class="primary" id="transcribe">Transcribe</button>
+      </section>
+
+      <section aria-labelledby="h-repair">
+        <h2 id="h-repair">Repair</h2>
+        <label>Reference script
+          <textarea id="script" rows="4" placeholder="Paste what you meant to say. Leave empty to use the glossary and homophone rules only."></textarea>
+        </label>
+        <div class="checks">
+          <label><input type="checkbox" id="use-glossary" checked /> Glossary</label>
+          <label><input type="checkbox" id="use-homophones" checked /> Homophones</label>
+          <label><input type="checkbox" id="use-llm" /> Language model</label>
+        </div>
+        <div class="grid" id="llm-fields" hidden>
+          <label class="wide">Endpoint
+            <input id="llm-url" value="http://localhost:11434/v1" spellcheck="false" />
+          </label>
+          <label>Model name
+            <input id="llm-model" placeholder="llama3.1" spellcheck="false" />
+          </label>
+          <label>API key
+            <input id="llm-key" type="password" placeholder="Not needed locally" autocomplete="off" />
+          </label>
+        </div>
+        <details id="glossary-box">
+          <summary>Edit glossary</summary>
+          <textarea id="glossary" rows="8" spellcheck="false" aria-label="Glossary JSON"></textarea>
+          <button type="button" id="save-glossary">Save glossary</button>
+        </details>
+        <button type="button" class="primary" id="repair" disabled>Repair words</button>
+      </section>
+
+      <section aria-labelledby="h-review" id="review" hidden>
+        <div class="split">
+          <h2 id="h-review">Review</h2>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" id="tab-fixes" aria-controls="fixes" aria-selected="true">Fixes</button>
+            <button type="button" role="tab" id="tab-words" aria-controls="words" aria-selected="false">Transcript</button>
+          </div>
+        </div>
+        <div id="fixes" role="tabpanel" aria-labelledby="tab-fixes"></div>
+        <div id="words" role="tabpanel" aria-labelledby="tab-words" hidden></div>
+        <p class="note" id="skipped" hidden></p>
+      </section>
+
+      <section aria-labelledby="h-captions" id="captions" hidden>
+        <h2 id="h-captions">Captions</h2>
+        <div id="monitor-slot">
+          <div class="monitor" id="monitor"><span id="caption"></span></div>
+        </div>
+        <div class="grid">
+          <label>Words per caption
+            <input id="per-cue" type="number" min="1" max="8" value="1" />
+          </label>
+          <label>Size
+            <input id="size" type="range" min="5" max="24" value="11" />
+          </label>
+          <label>Height
+            <input id="position" type="range" min="10" max="92" value="72" />
+          </label>
+          <label>Color
+            <input id="color" type="color" value="#ffffff" />
+          </label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="uppercase" checked /> Uppercase</label>
+          <label><input type="checkbox" id="strip" checked /> Drop punctuation</label>
+          <label><input type="checkbox" id="animate" checked /> Pop in</label>
+          <label><input type="checkbox" id="bridge" checked /> Bridge short gaps</label>
+        </div>
+        <button type="button" class="primary" id="add-overlay">Render to V2</button>
+        <div class="pair">
+          <button type="button" id="add-srt">Add caption track</button>
+          <button type="button" id="add-markers">Mark fixes</button>
+        </div>
+      </section>
+
+      <footer id="status" role="status">Ready.</footer>
+    </main>
+
+    <aside class="stage" id="stage" hidden aria-label="Preview timeline">
+      <p class="stage-note">Browser preview. The timeline below stands in for Premiere Pro.</p>
+      <div id="stage-monitor"></div>
+      <div class="timeline" id="timeline"></div>
+    </aside>
+
+    <script src="demo-data.js"></script>
+    <script src="bridge.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

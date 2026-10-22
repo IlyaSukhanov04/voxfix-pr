@@ -37,6 +37,22 @@ def test_host_script_uses_only_es3_syntax():
         assert not re.search(modern, code), modern
 
 
+def test_panel_script_only_uses_elements_that_exist():
+    page = (CEP / "panel" / "index.html").read_text(encoding="utf-8")
+    ids = re.findall(r'\bid="([^"]+)"', page)
+    assert len(ids) == len(set(ids))
+    script = (CEP / "panel" / "app.js").read_text(encoding="utf-8")
+    assert set(re.findall(r'\$\("([\w-]+)"\)', script)) <= set(ids)
+
+
+def test_panel_only_calls_host_functions_that_exist():
+    exported = set(re.findall(r"(\w+): guarded\(", JSX.read_text(encoding="utf-8")))
+    called = set()
+    for script in (CEP / "panel").glob("*.js"):
+        called |= set(re.findall(r'VoxHost\.call\("(\w+)"', script.read_text(encoding="utf-8")))
+    assert called == exported
+
+
 @pytest.fixture(scope="module")
 def host():
     if shutil.which("node") is None:

@@ -19,7 +19,7 @@ def main() -> None:
     # The token travels in the fragment, which browsers never send over the network.
     preview = f"http://localhost:{PORT}/panel/#token={load_token(DATA_DIR)}"
     print(f"VoxFix companion is listening on http://localhost:{PORT}")
-    print(f"Browser preview: {preview}")
+    print(f"Browser preview: {preview}", flush=True)
     if args.preview:
         webbrowser.open(preview)
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")
