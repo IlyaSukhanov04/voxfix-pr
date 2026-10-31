@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d">
+  <title id="t">voxfix-pr</title>
+  <desc id="d">A misheard word, own, is replaced by alone on a video timeline while its start and end times stay the same.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20272c"/>
+      <stop offset="1" stop-color="#141414"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1280" height="360" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect width="1280" height="360" fill="url(#bg)"/>
+
+    <text x="64" y="150" font-size="76" font-weight="800" fill="#f2f2f2" letter-spacing="-2">voxfix-pr</text>
+    <text x="66" y="198" font-size="24" fill="#b4bcc1">Fix what Premiere misheard.</text>
+    <text x="66" y="230" font-size="24" fill="#b4bcc1">Keep every timestamp.</text>
+
+    <!-- Word card: the text changes, the time range does not -->
+    <g transform="translate(610 52)">
+      <rect width="250" height="96" rx="8" fill="#3a1f20" stroke="#ff6b68" stroke-width="2"/>
+      <text x="125" y="62" font-size="44" font-weight="700" fill="#ff8a87" text-anchor="middle">own</text>
+      <path d="M78 74q5-6 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#ff6b68" stroke-width="2.5"/>
+      <path d="M270 48h52m-14-13 14 13-14 13" fill="none" stroke="#c9d1d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="342" width="264" height="96" rx="8" fill="#17402b" stroke="#5fd08a" stroke-width="2"/>
+      <text x="474" y="63" font-size="46" font-weight="800" fill="#7dffb0" text-anchor="middle">alone</text>
+      <g font-family="Consolas, Menlo, monospace" font-size="17" fill="#9fb0b8" text-anchor="middle">
+        <text x="125" y="124">00:01.345 - 00:01.610</text>
+        <text x="474" y="124">00:01.345 - 00:01.610</text>
+      </g>
+    </g>
+
+    <!-- Timeline -->
+    <g transform="translate(610 206)">
+      <g font-size="14" fill="#9b9b9b" text-anchor="middle">
+        <rect width="44" height="42" rx="3" fill="#2b2b2b"/><text x="22" y="26">V2</text>
+        <rect y="46" width="44" height="34" rx="3" fill="#2b2b2b"/><text x="22" y="68">V1</text>
+        <rect y="84" width="44" height="44" rx="3" fill="#2b2b2b"/><text x="22" y="111">A1</text>
+      </g>
+      <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="52" width="52" height="42" rx="3" fill="#7d4fc0"/><text x="78" y="26">IF</text>
+        <rect x="106" width="66" height="42" rx="3" fill="#7d4fc0"/><text x="139" y="26">YOU</text>
+        <rect x="174" width="72" height="42" rx="3" fill="#7d4fc0"/><text x="210" y="26">FEEL</text>
+        <rect x="248" width="92" height="42" rx="3" fill="#2f9a5d"/><text x="294" y="26">ALONE</text>
+        <rect x="342" width="86" height="42" rx="3" fill="#7d4fc0"/><text x="385" y="26">WHILE</text>
+        <rect x="430" width="104" height="42" rx="3" fill="#7d4fc0"/><text x="482" y="26">EDITING</text>
+        <rect x="536" width="240" height="42" rx="3" fill="#2f9a5d"/><text x="604" y="26">YOU'RE</text>
+      </g>
+      <rect x="52" y="46" width="760" height="34" rx="3" fill="#3f6fa8"/>
+      <text x="64" y="68" font-size="14" fill="#fff">take-04.mp4</text>
+      <rect x="52" y="84" width="760" height="44" rx="3" fill="#24593f"/>
+      <path stroke="#68c795" stroke-width="3" d="M62 98v16M69 92v28M76 96v20M83 101v10M90 94v24M97 99v14M116 95v22M123 90v32M130 97v18M137 93v26M144 100v12M151 96v20M158 101v10M182 97v18M189 91v30M196 95v22M203 99v14M210 93v26M217 97v18M224 101v10M231 98v16M256 92v28M263 89v34M270 95v22M277 91v30M284 97v18M291 93v26M298 99v14M305 95v22M312 100v12M319 97v18M326 101v10M350 96v20M357 91v30M364 98v16M371 94v24M378 100v12M385 95v22M392 99v14M399 97v18M406 101v10M438 95v22M445 90v32M452 97v18M459 93v26M466 99v14M473 95v22M480 91v30M487 98v16M494 94v24M501 100v12M508 97v18M515 101v10M544 96v20M551 92v28M558 98v16M565 90v32M572 95v22M579 99v14M586 93v26M593 97v18M600 101v10M607 95v22M614 91v30M621 98v16M628 94v24M635 100v12M642 96v20M649 92v28M656 99v14M663 95v22"/>
+      <path d="M294-14v146" stroke="#4a9bff" stroke-width="2.5"/>
+      <path d="M284-24h20v9l-10 10-10-10z" fill="#4a9bff"/>
+    </g>
+  </g>
+</svg>
